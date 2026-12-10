@@ -9,9 +9,20 @@ function Book(title, author, pages, read) {
 }
 
 function addBookToLibrary(title, author, pages, read) {
-    const buku = new Book(title, author, pages, read);
-    myLibrary.push(buku)
+    const book = new Book(title, author, pages, read);
+    myLibrary.push(book);
+}
+
+function displayBooks() {
+    const container = document.getElementById("library");
+    container.innerHTML = "";
+    myLibrary.forEach((book) => {
+        const card = document.createElement("div");
+        card.textContent = book.title + " oleh " + book.author;
+        container.appendChild(card);
+    });
 }
 
 addBookToLibrary("Atomic Habits", "James Clear", 320, true);
-console.log(myLibrary);
+addBookToLibrary("Buku kedua", "Penulis kedua", 200, false);
+displayBooks();
