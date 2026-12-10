@@ -11,6 +11,16 @@
 
 <body>
     <h1>Perpustakaanku</h1>
+    <button id="new-book-btn">New Book</button>
+    <dialog id="book-dialog">
+        <form id="book-form">
+            <label>Judul <input type="text" id="title" required></label>
+            <label>Penulis <input type="text" id="author" required></label>
+            <label>Halaman <input type="number" id="pages" required></label>
+            <label>Sudah dibaca? <input type="checkbox" id="read"></label>
+            <button type="submit">Simpan</button>
+        </form>
+    </dialog>
     <main id="library"></main>
 </body>
 
