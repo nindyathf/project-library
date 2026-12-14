@@ -18,7 +18,19 @@ function displayBooks() {
     container.innerHTML = "";
     myLibrary.forEach((book) => {
         const card = document.createElement("div");
+        card.dataset.id = book.id;
         card.textContent = book.title + " oleh " + book.author;
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Hapus";
+        card.appendChild(deleteBtn);
+        deleteBtn.addEventListener("click", () => {
+            // 1. cari posisi buku di myLibrary yang id-nya sama dengan book.id
+            const posisi = myLibrary.findIndex((b) => b.id === book.id);
+            // 2. hapus buku di posisi itu
+            myLibrary.splice(posisi, 1)
+            // 3. tampilkan ulang halaman
+            displayBooks();
+        });
         container.appendChild(card);
     });
 }
