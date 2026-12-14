@@ -8,6 +8,10 @@ function Book(title, author, pages, read) {
     this.read = read;
 }
 
+Book.prototype.toggleRead = function () {
+    this.read = !this.read;
+}
+
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
@@ -19,7 +23,7 @@ function displayBooks() {
     myLibrary.forEach((book) => {
         const card = document.createElement("div");
         card.dataset.id = book.id;
-        card.textContent = book.title + " oleh " + book.author;
+        card.textContent = book.title + " oleh " + book.author + " - " + (book.read ? "Sudah dibaca" : "Belum dibaca");
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Hapus";
         card.appendChild(deleteBtn);
@@ -29,6 +33,14 @@ function displayBooks() {
             // 2. hapus buku di posisi itu
             myLibrary.splice(posisi, 1)
             // 3. tampilkan ulang halaman
+            displayBooks();
+        });
+        const readBtn = document.createElement("button");
+        readBtn.textContent = "Ubah status";
+        card.appendChild(readBtn);
+        readBtn.addEventListener("click", () => {
+            // isi sendiri: panggil pembalik, lalu gambar ulang halaman
+            book.toggleRead();
             displayBooks();
         });
         container.appendChild(card);
